@@ -1,0 +1,53 @@
+{
+  "title": "Isometry Groups of Complex Hereditarily Indecomposable Banach Spaces Act Nearly Trivially (Lean 4)",
+  "description": "Standalone MIT-licensed Lean 4.35.0 formalization over Mathlib proving Conjecture 8.1 of V. Ferenczi and C. Rosendal (Duke Math. J. 162, 2013) and Problem 5.10 of F. Cabello Sanchez, V. Ferenczi, and B. Randrianantoanina (2022): for every complex hereditarily indecomposable Banach space X (without separability, reflexivity, or basis assumptions), there exist a finite-dimensional subspace F and a closed complementary subspace H such that every surjective C-linear isometry preserves F and acts on H as multiplication by a unimodular scalar. The single compared theorem in Challenge.lean contains zero custom definitions and uses Lean 4 core and Mathlib primitives exclusively.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Banach spaces",
+    "hereditarily indecomposable spaces",
+    "isometry groups",
+    "functional analysis",
+    "Ferenczi-Rosendal conjecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1215/00127094-2322898",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s40863-021-00234-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/s0894-0347-1993-1201238-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2140/pjm.2019.301.31",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s11511-011-0058-y",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf01323983",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

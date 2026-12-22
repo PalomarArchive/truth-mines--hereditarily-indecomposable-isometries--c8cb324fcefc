@@ -1,0 +1,211 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Isometry Groups of Complex Hereditarily Indecomposable Banach Spaces Act Nearly Trivially (Ferenczi–Rosendal Conjecture 8.1)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving Conjecture 8.1 of V. Ferenczi and
+    C. Rosendal (*Duke Math. J.* 162 (2013), 1771–1831) and Problem 5.10 of F. Cabello Sánchez,
+    V. Ferenczi, and B. Randrianantoanina (*São Paulo J. Math. Sci.* 16 (2022), 406–458): the
+    isometry group of every complex hereditarily indecomposable (HI) Banach space acts nearly
+    trivially.
+    The single compared theorem
+    `HereditarilyIndecomposableIsometries.isometryGroup_acts_nearly_trivially` in Challenge.lean
+    contains zero custom definitions and uses Lean 4 core and Mathlib primitives exclusively: for
+    every infinite-dimensional complex Banach space `X` in which no two disjoint closed subspaces
+    with closed sum are both infinite-dimensional, there exist a finite-dimensional subspace `F`
+    and a closed complementary subspace `H` (`IsCompl F H`) such that every surjective `ℂ`-linear
+    isometry `T : X ≃ₗᵢ[ℂ] X` preserves `F` and acts on `H` as multiplication by a unimodular
+    scalar `c : ℂ` (`‖c‖ = 1`, hence also leaving `H` invariant). Separability, reflexivity, and
+    absence of a Schauder basis are not assumed; since hereditary indecomposability is an
+    isomorphic invariant, the theorem applies to every equivalent norm on `X`.
+    Scope boundary: the formal statement covers surjective `ℂ`-linear isometries of complex
+    hereditarily indecomposable Banach spaces; real HI spaces, the existence of HI spaces
+    (Gowers–Maurey 1993), and the non-maximality corollary (Ferenczi–Rosendal Proposition 7.5) are
+    outside the scope of this formal statement.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 19
+    internal modules under `HereditarilyIndecomposableIsometriesImpl/` with zero `sorry` outside
+    Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly
+    the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.FA
+  msc2020:
+    - "46B04"
+    - "46B03"
+    - "46B20"
+sources:
+  - title: "Isometry groups of hereditarily indecomposable spaces act nearly trivially (TruthMines/HereditarilyIndecomposableIsometries)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/a7b7466efdf99f139d21776f9594fc64805870d0/TruthMines/HereditarilyIndecomposableIsometries"
+    location: "GitHub repository tomato414941/truth-mines, commit a7b7466efdf99f139d21776f9594fc64805870d0 (2026-12-22)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Earlier pinned Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) that first presented the machine-checked proof in
+      `TruthMines.HereditarilyIndecomposableIsometries.Main`. This standalone submission adapts
+      that upstream development by carrying forward the exact 19-module transitive import closure
+      (17 modules from `TruthMines/HereditarilyIndecomposableIsometries` and 2 helper modules from
+      `TruthMines/MazurRotationFiniteRankIsometry`) into the standalone
+      `HereditarilyIndecomposableIsometriesImpl` library under MIT licensing and isolating
+      `HereditarilyIndecomposableIsometries.isometryGroup_acts_nearly_trivially` in a
+      zero-custom-definition `Challenge.lean` for Palomar Comparator verification (also documented
+      in `related_formalizations`).
+  - title: "On isometry groups and maximal symmetry"
+    type: paper
+    id: "doi:10.1215/00127094-2322898"
+    location: "Duke Mathematical Journal 162(10) (2013), 1771-1831 (arXiv:1106.5020), Definition 1.5, Theorem 1.8, Theorem 6.6, Corollary 6.8, Theorem 6.9, and Conjecture 8.1"
+    authors:
+      - Valentin Ferenczi
+      - Christian Rosendal
+    relationship: background
+    note: >-
+      Poses Conjecture 8.1 ("Let X be a complex HI space. Then the group of isometries acts nearly
+      trivially on X"), proved in full generality without separability, reflexivity, or basis
+      assumptions by this formalization.
+  - title: "On Mazur rotations problem and its multidimensional versions"
+    type: paper
+    id: "doi:10.1007/s40863-021-00234-3"
+    location: "São Paulo Journal of Mathematical Sciences 16 (2022), 406-458 (arXiv:2012.08344), Problem 5.10"
+    authors:
+      - Félix Cabello Sánchez
+      - Valentin Ferenczi
+      - Beata Randrianantoanina
+    relationship: background
+    note: >-
+      Poses Problem 5.10 asking whether a complex HI space admits no almost transitive norm, or
+      even whether its isometry group acts nearly trivially; this formalization proves the latter,
+      stronger statement.
+  - title: "The unconditional basic sequence problem"
+    type: paper
+    id: "doi:10.1090/s0894-0347-1993-1201238-0"
+    location: "Journal of the American Mathematical Society 6(4) (1993), 851-874"
+    authors:
+      - W. T. Gowers
+      - B. Maurey
+    relationship: background
+    note: >-
+      Introduced hereditarily indecomposable Banach spaces and proved their existence and the
+      scalar-plus-strictly-singular theorem on complex HI spaces.
+  - title: "Light groups of isomorphisms of Banach spaces and invariant LUR renormings"
+    type: paper
+    id: "doi:10.2140/pjm.2019.301.31"
+    location: "Pacific Journal of Mathematics 301(1) (2019), 31-54 (arXiv:1711.03482), Question 8.4"
+    authors:
+      - Leandro Antunes
+      - Valentin Ferenczi
+      - Sophie Grivaux
+      - Christian Rosendal
+    relationship: background
+    note: >-
+      Related study of light groups of isomorphisms and finite-rank perturbations of the identity
+      on reflexive Banach spaces.
+  - title: "A hereditarily indecomposable L_infty-space that solves the scalar-plus-compact problem"
+    type: paper
+    id: "doi:10.1007/s11511-011-0058-y"
+    location: "Acta Mathematica 206(1) (2011), 1-54"
+    authors:
+      - Spiros A. Argyros
+      - Richard G. Haydon
+    relationship: background
+    note: >-
+      Constructed a non-reflexive complex HI space with a Schauder basis (outside the reflexive
+      basis-free case of Ferenczi–Rosendal Corollary 6.8), covered by the general theorem proved
+      here.
+  - title: "C_0-groups and C_0-semigroups of linear operators on hereditarily indecomposable Banach spaces"
+    type: paper
+    id: "doi:10.1007/bf01323983"
+    location: "Archiv der Mathematik 66(1) (1996), 60-70"
+    authors:
+      - Frank Räbiger
+      - Werner J. Ricker
+    relationship: background
+    note: >-
+      Earlier work on single isometries and C_0-groups on hereditarily indecomposable Banach
+      spaces.
+related_formalizations:
+  - id: https://github.com/tomato414941/truth-mines/tree/a7b7466efdf99f139d21776f9594fc64805870d0/TruthMines/HereditarilyIndecomposableIsometries
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit
+      a7b7466efdf99f139d21776f9594fc64805870d0), carrying forward all 19 modules in the transitive
+      import closure of `TruthMines.HereditarilyIndecomposableIsometries.Main` into the standalone
+      `HereditarilyIndecomposableIsometriesImpl` namespace under MIT licensing and exposing
+      `HereditarilyIndecomposableIsometries.isometryGroup_acts_nearly_trivially` in a
+      zero-custom-definition `Challenge.lean` for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of
+    `HereditarilyIndecomposableIsometries.isometryGroup_acts_nearly_trivially` in Challenge.lean
+    with zero custom definitions, zero `sorry` outside Challenge.lean, zero `native_decide`, zero
+    `_private` constants in Challenge.lean, and strictly the three standard Lean axioms (`propext`,
+    `Classical.choice`, `Quot.sound`). Out of scope: real HI spaces, existence of HI spaces
+    (Gowers–Maurey 1993), and the non-maximality corollary (Ferenczi–Rosendal Proposition 7.5).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof development and initial Lean 4
+        formalization using Claude Opus 5.6 (as recorded in the upstream development repository
+        tomato414941/truth-mines, TruthMines/HereditarilyIndecomposableIsometries at commit
+        a7b7466efdf99f139d21776f9594fc64805870d0); and (2) Antigravity agent sessions on
+        2026-12-22 carrying out standalone MIT packaging, namespace isolation of the 19-module
+        transitive closure, zero-custom-definition `Challenge.lean` extraction, live citation and
+        Palomar Registry checks, deterministic hygiene auditing, and mechanical preflight
+        verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that
+    `HereditarilyIndecomposableIsometries.isometryGroup_acts_nearly_trivially` in Solution.lean
+    matches the type in Challenge.lean using only the permitted standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`). Literature searches and prior-art checks are not verified
+    by Lean's kernel.
+fidelity:
+  divergences: >-
+    Three modeling and scope details deserve explicit disclosure:
+    (1) Zero custom definitions in Challenge.lean:
+    `HereditarilyIndecomposableIsometries.isometryGroup_acts_nearly_trivially` exports 1 constant
+    and 0 `_private` constants, using only Lean 4 core and Mathlib primitives
+    (`NormedAddCommGroup`, `NormedSpace ℂ`, `CompleteSpace`, `Submodule ℂ`, `FiniteDimensional ℂ`,
+    `IsClosed`, `Disjoint`, `IsCompl`, `LinearIsometryEquiv` `X ≃ₗᵢ[ℂ] X`).
+    (2) Equivalence of the closed-sum HI hypothesis: for a complex Banach space `X` (`CompleteSpace
+    X`) and disjoint closed subspaces `Y, Z`, the algebraic sum `Y ⊔ Z` is closed if and only if
+    `Y ⊔ Z` is the topological direct sum of `Y` and `Z` (by the Open Mapping / Closed Graph
+    theorem). Likewise, `IsCompl F H` with `FiniteDimensional ℂ F` and `IsClosed (H : Set X)`
+    yields a topological direct sum `X = F ⊕ H`, and the condition `∀ x ∈ H, T x = c • x` with
+    `‖c‖ = 1` automatically implies `T`-invariance of `H`.
+    (3) Complex-scalar and prior-art boundary: the theorem applies to complex-linear surjective
+    isometries of complex HI Banach spaces (real HI spaces and the non-maximality corollary
+    Ferenczi–Rosendal Proposition 7.5 are outside scope). Live queries against the Palomar
+    Registry on 2026-12-22 found zero existing entries on hereditarily indecomposable Banach
+    spaces or their isometry groups; exhaustive verification of global priority across all
+    published or unpublished literature is not claimed.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: HereditarilyIndecomposableIsometries
+  statements:
+    - source: "Ferenczi–Rosendal Conjecture 8.1 (Duke Math. J. 162, 2013) and Cabello Sánchez–Ferenczi–Randrianantoanina Problem 5.10 (2022): every complex hereditarily indecomposable Banach space X decomposes as X = F ⊕ H with F finite-dimensional, H closed, F invariant under all surjective linear isometries, and every surjective linear isometry acting as a unimodular scalar on H"
+      lean: "HereditarilyIndecomposableIsometries.isometryGroup_acts_nearly_trivially"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."
